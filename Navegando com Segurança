@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navegando com Segurança - Pastoral da Pessoa Idosa</title>
+    <!-- Carregamento do Tailwind CSS para estilização responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Inter para excelente legibilidade -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variáveis de tema e Desenho Universal */
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --primary: #0f2942;
+            --primary-hover: #1e4268;
+            --accent-green: #15803d;
+            --accent-green-bg: #dcfce7;
+            --accent-red: #b91c1c;
+            --accent-red-bg: #fee2e2;
+            --border-color: #cbd5e1;
+            --base-font-size: 18px;
+        }
+
+        /* Modo de Alto Contraste */
+        body.high-contrast {
+            --bg-main: #000000;
+            --bg-card: #111111;
+            --text-main: #ffffff;
+            --primary: #facc15;
+            --primary-hover: #eab308;
+            --accent-green: #4ade80;
+            --accent-green-bg: #052e16;
+            --accent-red: #f87171;
+            --accent-red-bg: #450a0a;
+            --border-color: #facc15;
+        }
+
+        html {
+            font-size: var(--base-font-size);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.65;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Classes dinâmicas usando variáveis CSS */
+        .theme-card {
+            background-color: var(--bg-card);
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .theme-primary-bg {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        body.high-contrast .theme-primary-bg {
+            color: #000000;
+        }
+
+        .theme-primary-bg:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .theme-primary-text {
+            color: var(--primary);
+        }
+
+        /* Foco visível para acessibilidade (teclado) */
+        button:focus-visible, a:focus-visible, input:focus-visible {
+            outline: 4px solid #f59e0b;
+            outline-offset: 2px;
+        }
+
+        /* Estilo customizado para checkbox grande e acessível */
+        .big-checkbox {
+            width: 2rem;
+            height: 2rem;
+            min-width: 2rem;
+            cursor: pointer;
+            accent-color: #15803d;
+        }
+
+        /* Animação suave para revelação de conteúdo */
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Barra Superior de Acessibilidade (Desenho Universal) -->
+    <div class="w-full theme-primary-bg py-3 px-4 border-b-2 border-slate-400">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <span class="font-bold text-sm sm:text-base flex items-center gap-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                </svg>
+                Acessibilidade:
+            </span>
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-font-dec" type="button" aria-label="Diminuir tamanho da letra" class="bg-white text-[#0f2942] font-extrabold px-4 py-2 rounded-xl border-2 border-slate-300 shadow-sm hover:bg-slate-100 active:scale-95 transition">
+                    A-
+                </button>
+                <button id="btn-font-inc" type="button" aria-label="Aumentar tamanho da letra" class="bg-white text-[#0f2942] font-extrabold px-4 py-2 rounded-xl border-2 border-slate-300 shadow-sm hover:bg-slate-100 active:scale-95 transition">
+                    A+
+                </button>
+                <button id="btn-contrast" type="button" aria-pressed="false" class="bg-yellow-400 text-black font-extrabold px-4 py-2 rounded-xl border-2 border-black shadow-sm hover:bg-yellow-300 active:scale-95 transition flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    Alto Contraste
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabeçalho e Navegação Simples (4 seções) -->
+    <header class="w-full theme-card border-b-2 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <a href="#inicio" class="flex items-center gap-3 text-left">
+                <div class="w-12 h-12 rounded-2xl theme-primary-bg flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold leading-tight theme-primary-text">Navegando com Segurança</h1>
+                    <p class="text-sm font-semibold opacity-80">Pastoral da Pessoa Idosa • Contagem/MG</p>
+                </div>
+            </a>
+
+            <nav aria-label="Menu principal" class="w-full md:w-auto grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+                <a href="#inicio" class="text-center font-bold px-4 py-3 rounded-xl border-2 border-slate-300 hover:bg-slate-200 hover:text-slate-900 transition">Início</a>
+                <a href="#guia-golpes" class="text-center font-bold px-4 py-3 rounded-xl border-2 border-slate-300 hover:bg-slate-200 hover:text-slate-900 transition">Golpes</a>
+                <a href="#simulador" class="text-center font-bold px-4 py-3 rounded-xl border-2 border-slate-300 hover:bg-slate-200 hover:text-slate-900 transition">Simulador</a>
+                <a href="#checklist" class="text-center font-bold px-4 py-3 rounded-xl border-2 border-slate-300 hover:bg-slate-200 hover:text-slate-900 transition">Checklist</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8 space-y-14">
+
+        <!-- 1. SEÇÃO INÍCIO / BOAS-VINDAS -->
+        <section id="inicio" class="theme-card rounded-3xl p-6 sm:p-10 shadow-md">
+            <div class="max-w-3xl">
+                <span class="inline-block px-4 py-1 rounded-full font-bold text-sm mb-4 bg-blue-100 text-[#0f2942]">
+                    Projeto de Inclusão Digital
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mb-4 theme-primary-text">
+                    Seja muito bem-vindo(a)!
+                </h2>
+                <p class="mb-6 opacity-95">
+                    Este site foi feito com muito carinho para ajudar você a usar o celular e a internet com tranquilidade, confiança e segurança. Aqui você aprende a reconhecer golpes comuns sem palavras difíceis e pode treinar sem nenhum risco!
+                </p>
+            </div>
+
+            <!-- Botões Grandes de Acesso Rápido -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                <a href="#guia-golpes" class="theme-primary-bg rounded-2xl p-6 text-left shadow-md hover:scale-[1.02] active:scale-[0.99] transition flex flex-col justify-between gap-3">
+                    <span class="text-3xl" aria-hidden="true">📖</span>
+                    <div>
+                        <h3 class="text-xl font-extrabold">Guia de Golpes</h3>
+                        <p class="text-sm opacity-90 mt-1">Entenda como os golpes mais comuns funcionam.</p>
+                    </div>
+                </a>
+                <a href="#simulador" class="bg-emerald-700 text-white rounded-2xl p-6 text-left shadow-md hover:bg-emerald-800 hover:scale-[1.02] active:scale-[0.99] transition flex flex-col justify-between gap-3">
+                    <span class="text-3xl" aria-hidden="true">🎯</span>
+                    <div>
+                        <h3 class="text-xl font-extrabold">Treinar Mensagens</h3>
+                        <p class="text-sm opacity-90 mt-1">Jogue e descubra se a mensagem é golpe ou segura.</p>
+                    </div>
+                </a>
+                <a href="#checklist" class="bg-amber-600 text-white rounded-2xl p-6 text-left shadow-md hover:bg-amber-700 hover:scale-[1.02] active:scale-[0.99] transition flex flex-col justify-between gap-3">
+                    <span class="text-3xl" aria-hidden="true">✅</span>
+                    <div>
+                        <h3 class="text-xl font-extrabold">Lista de Proteção</h3>
+                        <p class="text-sm opacity-90 mt-1">Confira se o seu celular está bem protegido.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. SEÇÃO GUIA DE GOLPES COMUNS (CARTÕES INTERATIVOS) -->
+        <section id="guia-golpes" class="space-y-6">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold theme-primary-text">
+                    Guia de Golpes Comuns
+                </h2>
+                <p class="mt-2 opacity-90">
+                    Toque em qualquer cartão abaixo para abrir a explicação e aprender como se proteger.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="golpes-grid">
+                <!-- Cartão 1: WhatsApp -->
+                <article class="theme-card rounded-3xl p-6 shadow-md flex flex-col">
+                    <div class="flex items-start gap-4 mb-4">
+                        <span class="text-4xl" aria-hidden="true">💬</span>
+                        <div>
+                            <h3 class="text-xl font-extrabold">Clonagem e golpes no WhatsApp</h3>
+                            <p class="text-sm opacity-80 mt-1">Alguém se passa por filho, neto ou amigo pedindo dinheiro.</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleCard('golpe-1', this)" aria-expanded="false" class="w-full theme-primary-bg font-bold py-4 px-5 rounded-2xl text-lg mt-auto hover:opacity-95 transition">
+                        Ver como se proteger 👇
+                    </button>
+                    <div id="golpe-1" class="hidden mt-5 pt-4 border-t-2 border-slate-300 fade-in space-y-3">
+                        <p><strong>Como acontece:</strong> O golpista coloca a foto de um familiar em um número novo e manda mensagem dizendo: <em>"Oi, troquei de número, preciso pagar uma conta urgente."</em></p>
+                        <p class="p-4 rounded-2xl bg-green-100 text-green-950 font-semibold border-2 border-green-600">
+                            🛡️ <strong>Dica de ouro:</strong> Nunca mande dinheiro só por mensagem. Ligue para o número antigo da pessoa para confirmar se é ela mesma!
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Cartão 2: Pix -->
+                <article class="theme-card rounded-3xl p-6 shadow-md flex flex-col">
+                    <div class="flex items-start gap-4 mb-4">
+                        <span class="text-4xl" aria-hidden="true">💸</span>
+                        <div>
+                            <h3 class="text-xl font-extrabold">Golpe do Pix e falso comprovante</h3>
+                            <p class="text-sm opacity-80 mt-1">Comprovantes montados para enganar quem vai receber.</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleCard('golpe-2', this)" aria-expanded="false" class="w-full theme-primary-bg font-bold py-4 px-5 rounded-2xl text-lg mt-auto hover:opacity-95 transition">
+                        Ver como se proteger 👇
+                    </button>
+                    <div id="golpe-2" class="hidden mt-5 pt-4 border-t-2 border-slate-300 fade-in space-y-3">
+                        <p><strong>Como acontece:</strong> Alguém diz que fez um Pix para você por engano (ou para pagar algo) e manda uma foto de um comprovante falso, pedindo o dinheiro de volta.</p>
+                        <p class="p-4 rounded-2xl bg-green-100 text-green-950 font-semibold border-2 border-green-600">
+                            🛡️ <strong>Dica de ouro:</strong> Não confie apenas na foto do comprovante. Sempre abra o aplicativo do seu banco e confira o saldo real na sua conta.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Cartão 3: Links Falsos -->
+                <article class="theme-card rounded-3xl p-6 shadow-md flex flex-col">
+                    <div class="flex items-start gap-4 mb-4">
+                        <span class="text-4xl" aria-hidden="true">🔗</span>
+                        <div>
+                            <h3 class="text-xl font-extrabold">Links falsos de bancos e sorteios</h3>
+                            <p class="text-sm opacity-80 mt-1">Mensagens com promessas boas demais ou avisos de bloqueio.</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleCard('golpe-3', this)" aria-expanded="false" class="w-full theme-primary-bg font-bold py-4 px-5 rounded-2xl text-lg mt-auto hover:opacity-95 transition">
+                        Ver como se proteger 👇
+                    </button>
+                    <div id="golpe-3" class="hidden mt-5 pt-4 border-t-2 border-slate-300 fade-in space-y-3">
+                        <p><strong>Como acontece:</strong> Chega um SMS ou WhatsApp dizendo que você ganhou um prêmio ou que sua conta será bloqueada, com um endereço azul (link) para clicar.</p>
+                        <p class="p-4 rounded-2xl bg-green-100 text-green-950 font-semibold border-2 border-green-600">
+                            🛡️ <strong>Dica de ouro:</strong> Bancos nunca mandam links por mensagem pedindo sua senha. Se tiver dúvida, apague a mensagem e vá até a agência ou fale com um familiar.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Cartão 4: Falso Suporte -->
+                <article class="theme-card rounded-3xl p-6 shadow-md flex flex-col">
+                    <div class="flex items-start gap-4 mb-4">
+                        <span class="text-4xl" aria-hidden="true">☎️</span>
+                        <div>
+                            <h3 class="text-xl font-extrabold">Falsa central bancária / suporte</h3>
+                            <p class="text-sm opacity-80 mt-1">Ligações urgentes tentando assustar você sobre compras.</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleCard('golpe-4', this)" aria-expanded="false" class="w-full theme-primary-bg font-bold py-4 px-5 rounded-2xl text-lg mt-auto hover:opacity-95 transition">
+                        Ver como se proteger 👇
+                    </button>
+                    <div id="golpe-4" class="hidden mt-5 pt-4 border-t-2 border-slate-300 fade-in space-y-3">
+                        <p><strong>Como acontece:</strong> Uma pessoa educada liga fingindo ser do banco, diz que houve uma compra suspeita no seu cartão e pede para você digitar senhas ou baixar um aplicativo.</p>
+                        <p class="p-4 rounded-2xl bg-green-100 text-green-950 font-semibold border-2 border-green-600">
+                            🛡️ <strong>Dica de ouro:</strong> Desligue na hora! O banco nunca pede sua senha por telefone e nunca manda um motoboy buscar o seu cartão em casa.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. SIMULADOR SEGURO DE MENSAGENS -->
+        <section id="simulador" class="theme-card rounded-3xl p-6 sm:p-10 shadow-md space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold theme-primary-text">
+                        Simulador: É Golpe ou Verdadeiro?
+                    </h2>
+                    <p class="mt-1 opacity-90">
+                        Leia a mensagem abaixo e clique no botão correspondente. É apenas um treino seguro!
+                    </p>
+                </div>
+                <div class="px-5 py-2 rounded-2xl bg-blue-100 text-[#0f2942] font-extrabold">
+                    Pergunta <span id="sim-current">1</span> de <span id="sim-total">4</span>
+                </div>
+            </div>
+
+            <!-- Área da Mensagem Simulada (Estilo Celular) -->
+            <div id="sim-box" class="max-w-2xl mx-auto rounded-3xl p-6 bg-slate-200 border-4 border-slate-400 text-slate-900 space-y-4">
+                <div class="flex items-center justify-between border-b-2 border-slate-300 pb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-[#0f2942] text-white flex items-center justify-center font-bold" id="sim-avatar">
+                            B
+                        </div>
+                        <div>
+                            <p class="font-extrabold leading-tight" id="sim-sender">Banco Seguro (SMS)</p>
+                            <p class="text-sm text-slate-700" id="sim-subtitle">Número desconhecido</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-sm border-2 border-slate-300 text-lg sm:text-xl font-medium" id="sim-text">
+                    <!-- Preenchido via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Botões de Resposta Grandes -->
+            <div id="sim-buttons" class="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button type="button" onclick="answerSimulator(true)" class="bg-red-700 text-white font-extrabold text-xl py-5 px-6 rounded-2xl shadow-md hover:bg-red-800 active:scale-95 transition flex items-center justify-center gap-2">
+                    <span aria-hidden="true">🚨</span> É Golpe!
+                </button>
+                <button type="button" onclick="answerSimulator(false)" class="bg-emerald-700 text-white font-extrabold text-xl py-5 px-6 rounded-2xl shadow-md hover:bg-emerald-800 active:scale-95 transition flex items-center justify-center gap-2">
+                    <span aria-hidden="true">✅</span> É Seguro
+                </button>
+            </div>
+
+            <!-- Feedback Educativo Imediato -->
+            <div id="sim-feedback" class="hidden max-w-2xl mx-auto rounded-2xl p-6 border-4 fade-in space-y-4">
+                <h3 id="sim-feedback-title" class="text-2xl font-extrabold"></h3>
+                <p id="sim-feedback-desc" class="text-lg"></p>
+                <button type="button" onclick="nextSimulation()" id="btn-sim-next" class="w-full theme-primary-bg font-extrabold text-lg py-4 px-6 rounded-2xl shadow hover:opacity-95 transition">
+                    Próxima mensagem ➡️
+                </button>
+            </div>
+
+            <!-- Tela Final do Simulador -->
+            <div id="sim-end" class="hidden max-w-2xl mx-auto text-center space-y-5 py-6 fade-in">
+                <div class="text-6xl" aria-hidden="true">🏆</div>
+                <h3 class="text-3xl font-extrabold theme-primary-text">Parabéns por treinar!</h3>
+                <p class="text-xl">
+                    Você acertou <strong id="sim-score" class="text-emerald-700">0</strong> de <strong id="sim-end-total">4</strong> mensagens.
+                </p>
+                <p class="opacity-90">
+                    Quanto mais você pratica, mais fácil fica perceber os truques dos golpistas no dia a dia.
+                </p>
+                <button type="button" onclick="restartSimulator()" class="theme-primary-bg font-extrabold text-xl py-4 px-8 rounded-2xl shadow-md hover:opacity-95 transition">
+                    🔄 Jogar novamente
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. CHECKLIST DE PROTEÇÃO NO CELULAR -->
+        <section id="checklist" class="theme-card rounded-3xl p-6 sm:p-10 shadow-md space-y-6">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold theme-primary-text">
+                    Checklist de Proteção no Celular
+                </h2>
+                <p class="mt-2 opacity-90">
+                    Marque as caixas abaixo conforme você (ou com a ajuda de um voluntário da Pastoral) deixar seu celular mais seguro.
+                </p>
+            </div>
+
+            <!-- Barra de Progresso -->
+            <div class="space-y-2">
+                <div class="flex justify-between font-extrabold text-lg">
+                    <span>Progresso da sua proteção:</span>
+                    <span id="progress-text" class="theme-primary-text">0% concluído</span>
+                </div>
+                <div class="w-full h-6 bg-slate-300 rounded-full overflow-hidden border-2 border-slate-400">
+                    <div id="progress-bar" class="h-full bg-emerald-600 transition-all duration-500 ease-out" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- Itens da Lista Interativa -->
+            <div class="space-y-4 pt-2" id="checklist-items">
+                <label class="flex items-start gap-4 p-5 rounded-2xl border-2 border-slate-300 cursor-pointer hover:bg-slate-100 hover:text-slate-900 transition">
+                    <input type="checkbox" class="big-checkbox mt-1" onchange="updateChecklist()">
+                    <span class="font-semibold text-lg">Ativar a verificação em duas etapas no WhatsApp (criando um PIN de 6 números).</span>
+                </label>
+                <label class="flex items-start gap-4 p-5 rounded-2xl border-2 border-slate-300 cursor-pointer hover:bg-slate-100 hover:text-slate-900 transition">
+                    <input type="checkbox" class="big-checkbox mt-1" onchange="updateChecklist()">
+                    <span class="font-semibold text-lg">Nunca compartilhar senhas, códigos recebidos por SMS ou fotos de documentos por telefone.</span>
+                </label>
+                <label class="flex items-start gap-4 p-5 rounded-2xl border-2 border-slate-300 cursor-pointer hover:bg-slate-100 hover:text-slate-900 transition">
+                    <input type="checkbox" class="big-checkbox mt-1" onchange="updateChecklist()">
+                    <span class="font-semibold text-lg">Desconfiar de pedidos urgentes de dinheiro, mesmo com foto de filho, neto ou amigo.</span>
+                </label>
+                <label class="flex items-start gap-4 p-5 rounded-2xl border-2 border-slate-300 cursor-pointer hover:bg-slate-100 hover:text-slate-900 transition">
+                    <input type="checkbox" class="big-checkbox mt-1" onchange="updateChecklist()">
+                    <span class="font-semibold text-lg">Conferir com calma o endereço do site antes de clicar em qualquer link.</span>
+                </label>
+                <label class="flex items-start gap-4 p-5 rounded-2xl border-2 border-slate-300 cursor-pointer hover:bg-slate-100 hover:text-slate-900 transition">
+                    <input type="checkbox" class="big-checkbox mt-1" onchange="updateChecklist()">
+                    <span class="font-semibold text-lg">Bloquear ou não atender chamadas de números desconhecidos suspeitos.</span>
+                </label>
+            </div>
+
+            <div id="checklist-congrats" class="hidden p-5 rounded-2xl bg-emerald-100 text-emerald-950 border-2 border-emerald-600 font-extrabold text-center text-lg fade-in">
+                🎉 Parabéns! Você marcou todas as dicas de segurança. Continue sempre atento(a)!
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 5. RODAPÉ INSTITUCIONAL -->
+    <footer class="w-full theme-primary-bg mt-12 py-8 px-4">
+        <div class="max-w-5xl mx-auto text-center space-y-2">
+            <p class="font-extrabold text-lg">
+                Projeto de Extensão: Navegando com Segurança
+            </p>
+            <p class="opacity-90">
+                Bacharelado em Sistemas de Informação — Centro Universitário Internacional UNINTER
+            </p>
+            <p class="opacity-90">
+                Pastoral da Pessoa Idosa — Paróquia Nossa Senhora das Dores (Bairro Santa Helena, Contagem - MG)
+            </p>
+            <p class="text-sm opacity-75 pt-2">
+                Desenvolvido com foco em acessibilidade e inclusão digital (Desenho Universal).
+            </p>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        // --- 1. Controles de Acessibilidade (Fonte e Alto Contraste) ---
+        let currentFontSize = 18;
+        const minFont = 16;
+        const maxFont = 26;
+
+        document.getElementById('btn-font-inc').addEventListener('click', () => {
+            if (currentFontSize < maxFont) {
+                currentFontSize += 2;
+                document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+            }
+        });
+
+        document.getElementById('btn-font-dec').addEventListener('click', () => {
+            if (currentFontSize > minFont) {
+                currentFontSize -= 2;
+                document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+            }
+        });
+
+        const btnContrast = document.getElementById('btn-contrast');
+        btnContrast.addEventListener('click', () => {
+            document.body.classList.toggle('high-contrast');
+            const isActive = document.body.classList.contains('high-contrast');
+            btnContrast.setAttribute('aria-pressed', isActive);
+            btnContrast.innerHTML = isActive 
+                ? '<span>☀️</span> Modo Normal' 
+                : '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg> Alto Contraste';
+        });
+
+        // --- 2. Cartões Interativos do Guia de Golpes ---
+        function toggleCard(id, buttonEl) {
+            const content = document.getElementById(id);
+            const isHidden = content.classList.contains('hidden');
+            
+            if (isHidden) {
+                content.classList.remove('hidden');
+                buttonEl.setAttribute('aria-expanded', 'true');
+                buttonEl.textContent = 'Fechar dica 👆';
+            } else {
+                content.classList.add('hidden');
+                buttonEl.setAttribute('aria-expanded', 'false');
+                buttonEl.textContent = 'Ver como se proteger 👇';
+            }
+        }
+
+        // --- 3. Simulador Seguro de Mensagens ---
+        const scenarios = [
+            {
+                avatar: 'F',
+                sender: 'Número Desconhecido',
+                subtitle: 'WhatsApp • Mensagem agora',
+                text: '"Oi, mãe/pai! Meu celular caiu na água e troquei de número. Você consegue fazer um Pix de R$ 450 para pagar o conserto agora? Depois te devolvo."',
+                isScam: true,
+                explanation: 'Sinal de alerta! Golpistas usam número novo com a foto de um familiar e pedem dinheiro com pressa. Sempre ligue para o número antigo antes de fazer qualquer pagamento.'
+            },
+            {
+                avatar: 'P',
+                sender: 'Pastoral da Pessoa Idosa',
+                subtitle: 'Grupo Oficial da Paróquia',
+                text: '"Bom dia, pessoal! Lembramos que nesta quinta-feira às 14h teremos nosso encontro e oficina de café no salão da Paróquia Nossa Senhora das Dores. Esperamos vocês!"',
+                isScam: false,
+                explanation: 'Essa mensagem é segura! Ela vem de um grupo conhecido da comunidade, não pede dinheiro, não pede senhas e não tem nenhum link estranho.'
+            },
+            {
+                avatar: 'B',
+                sender: 'AVISO-BANCO',
+                subtitle: 'SMS • Mensagem automática',
+                text: '"URGENTE: Sua conta foi bloqueada por segurança. Clique agora em http://banco-atualiza-agora.net e informe sua senha de 6 dígitos para liberar."',
+                isScam: true,
+                explanation: 'Cuidado, é golpe! Bancos nunca mandam SMS com links pedindo sua senha. Além disso, usam palavras assustadoras como "URGENTE" e "bloqueada" para causar pânico.'
+            },
+            {
+                avatar: 'S',
+                sender: 'SORTEIO-PREMIOS',
+                subtitle: 'WhatsApp • Encaminhada',
+                text: '"Parabéns!! Você foi sorteado para ganhar uma cesta de produtos e um vale de R$ 1.000! Clique aqui e envie seus dados e um código que vai chegar no seu celular."',
+                isScam: true,
+                explanation: 'É golpe! Ninguém dá dinheiro de graça sem você participar de um sorteio. Nunca envie códigos recebidos por SMS para ninguém — eles usam isso para clonar seu WhatsApp.'
+            }
+        ];
+
+        let currentIndex = 0;
+        let score = 0;
+
+        function loadScenario() {
+            const item = scenarios[currentIndex];
+            document.getElementById('sim-current').textContent = currentIndex + 1;
+            document.getElementById('sim-total').textContent = scenarios.length;
+            document.getElementById('sim-avatar').textContent = item.avatar;
+            document.getElementById('sim-sender').textContent = item.sender;
+            document.getElementById('sim-subtitle').textContent = item.subtitle;
+            document.getElementById('sim-text').textContent = item.text;
+
+            document.getElementById('sim-buttons').classList.remove('hidden');
+            document.getElementById('sim-feedback').classList.add('hidden');
+        }
+
+        function answerSimulator(userSaidScam) {
+            const item = scenarios[currentIndex];
+            const isCorrect = (userSaidScam === item.isScam);
+            if (isCorrect) score++;
+
+            const feedbackBox = document.getElementById('sim-feedback');
+            const titleEl = document.getElementById('sim-feedback-title');
+            const descEl = document.getElementById('sim-feedback-desc');
+
+            document.getElementById('sim-buttons').classList.add('hidden');
+            feedbackBox.classList.remove('hidden', 'bg-green-100', 'border-green-600', 'text-green-950', 'bg-red-100', 'border-red-600', 'text-red-950');
+
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-green-100', 'border-green-600', 'text-green-950');
+                titleEl.textContent = '✅ Muito bem! Você acertou!';
+            } else {
+                feedbackBox.classList.add('bg-red-100', 'border-red-600', 'text-red-950');
+                titleEl.textContent = '💡 Quase lá! Fique atento(a):';
+            }
+
+            descEl.textContent = item.explanation;
+
+            const nextBtn = document.getElementById('btn-sim-next');
+            nextBtn.textContent = (currentIndex === scenarios.length - 1) ? 'Ver meu resultado 🏆' : 'Próxima mensagem ➡️';
+        }
+
+        function nextSimulation() {
+            currentIndex++;
+            if (currentIndex < scenarios.length) {
+                loadScenario();
+            } else {
+                document.getElementById('sim-box').classList.add('hidden');
+                document.getElementById('sim-feedback').classList.add('hidden');
+                document.getElementById('sim-buttons').classList.add('hidden');
+                document.getElementById('sim-end').classList.remove('hidden');
+                document.getElementById('sim-score').textContent = score;
+                document.getElementById('sim-end-total').textContent = scenarios.length;
+            }
+        }
+
+        function restartSimulator() {
+            currentIndex = 0;
+            score = 0;
+            document.getElementById('sim-box').classList.remove('hidden');
+            document.getElementById('sim-end').classList.add('hidden');
+            loadScenario();
+             }
+
+        // --- 4. Checklist de Proteção ---
+        function updateChecklist() {
+            const checkboxes = document.querySelectorAll('#checklist-items input[type="checkbox"]');
+            const total = checkboxes.length;
+             let checkedCount = 0;
+
+            checkboxes.forEach((cb) => {
+                if (cb.checked) checkedCount++;
+            });
+
+            const percent = Math.round((checkedCount / total) * 100);
+            document.getElementById('progress-bar').style.width = percent + '%';
+            document.getElementById('progress-text').textContent = percent + '% concluído';
+
+            const congrats = document.getElementById('checklist-congrats');
+            if (percent === 100) {
+                congrats.classList.remove('hidden');
+            } else {
+                congrats.classList.add('hidden');
+            }
+        }
+
+        // Inicialização
+        window.onload = function () {
+            loadScenario();
+            updateChecklist();
+        };
+    </script>
+</body>
+</html>
